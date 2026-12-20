@@ -1,0 +1,8 @@
+# ambiente interativo do laboratório de força bruta
+export TZ="${TZ:-America/Sao_Paulo}"
+[ -f /case/caso.env ] && source /case/caso.env
+PS1='\[\e[1;31m\]${CASO:-lab}\[\e[0m\] \[\e[1;32m\]\W\[\e[0m\] \$ '
+# gerador fixo na imagem: não fica na pasta do caso e não pode ser sobrescrito por engano
+relatorio() { python3 /opt/lab/gerar_relatorio.py "$@"; }
+shot() { echo "No contêiner use: cap <comando>  (executa e grava a evidência em PNG)"; return 1; }
+[ -z "${LAB_QUIET:-}" ] && lab-help

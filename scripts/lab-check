@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Lista as ferramentas e versões (registre a saída no relatório para reprodutibilidade).
+for t in medusa nmap smbclient ftp whois dig curl jq exiftool qpdf 7z tesseract enum4linux-ng python3; do
+  if command -v "$t" >/dev/null; then
+    case "$t" in
+      7z) v=$(7z 2>&1 | sed -n 2p) ;;
+      dig) v=$(dig -v 2>&1 | head -1) ;;
+      whois) v=$(whois --version 2>&1 | head -1) ;;
+      medusa) v=$(medusa -d 2>&1 | head -2 | tail -1) ;;
+      smbclient) v=$(smbclient --version 2>&1 | head -1) ;;
+      ftp) v="ftp (cliente padrão)" ;;
+      enum4linux-ng) v=$(pipx list --short 2>/dev/null | grep -i "^enum4linux" | head -1) ;;
+      *) v=$("$t" --version 2>&1 | head -1) ;;
+    esac
+    printf "%-14s OK   %s\n" "$t" "$v"
+  else
+    printf "%-14s FALTA\n" "$t"
+  fi
+done
+python3 -c "import reportlab, PIL; print('reportlab', reportlab.Version, '| pillow', PIL.__version__)"

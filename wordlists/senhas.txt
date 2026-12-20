@@ -1,0 +1,14 @@
+# Wordlist de SENHAS para o laboratório — uso exclusivo contra VMs próprias e isoladas.
+# Combina a senha padrão documentada do Metasploitable2 (msfadmin:msfadmin) com senhas
+# fracas comuns em listas públicas de auditoria (rockyou-mini, SecLists "Common-Credentials").
+# Não é uma wordlist de produção: é pequena de propósito, para o teste rodar em minutos.
+msfadmin
+password
+123456
+admin
+toor
+letmein
+senha123
+qwerty
+test
+12345678

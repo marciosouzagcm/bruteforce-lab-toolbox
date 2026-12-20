@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Prepara a pasta do caso (montada em /case): subpastas, caso.env e o marco de início.
+set -e
+mkdir -p evidencias brutos logs relatorio
+[ -f caso.env ] || { cp /opt/lab/caso.env.example caso.env; echo "criado caso.env: edite com nano caso.env e rode: source caso.env"; }
+[ -f logs/00_inicio.txt ] || echo "Inicio: $(date -Is) | ${CASO:-LAB} | Analista: ${ANALISTA:-?}" | tee logs/00_inicio.txt
+echo "pasta pronta em $PWD"

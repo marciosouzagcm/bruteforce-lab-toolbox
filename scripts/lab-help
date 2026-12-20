@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+cat <<'TXT'
+=== Laboratório de força bruta (FTP / DVWA / SMB) ===
+ lab-init              cria evidencias/ brutos/ logs/ relatorio/ e caso.env na pasta atual
+ source caso.env        carrega as variáveis do caso (IPs das VMs; repita em cada terminal)
+ cap <comando>          executa e grava evidencias/achado_NN.png + logs/cmd_NN.txt (pipes entre aspas simples)
+ relatorio --init       cria achados.json     |   relatorio --auto   lê evidencias/ e brutos/
+ relatorio              gera relatorio/relatorio_final.pdf
+ lab-check              mostra as ferramentas e versões
+ Wordlists de exemplo em /opt/lab/wordlists (copie para a pasta do caso antes de editar: cp -r /opt/lab/wordlists .)
+ Veja o README.md do projeto para os 3 cenários (FTP, DVWA, SMB) com os comandos completos do Medusa.
+TXT

@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# cap: executa um comando, mostra a saída ao vivo e grava a evidência (PNG numerado + log).
+#   cap medusa -h 192.168.56.102 -u msfadmin -P wordlists/senhas.txt -M ftp
+#   cap 'curl -s -c cookie.txt http://192.168.56.102/dvwa/login.php | grep user_token'   (pipes: aspas simples)
+# Gera evidencias/achado_NN.png (mesma numeração que o gerar_relatorio.py espera) e logs/cmd_NN.txt.
+set -uo pipefail
+[ "$#" -ge 1 ] || { echo "uso: cap <comando...>   (pipes entre aspas simples)"; exit 2; }
+[ -d evidencias ] || { echo "cap: rode dentro da pasta do caso (precisa de evidencias/). Use: lab-init"; exit 2; }
+mkdir -p logs brutos
+ultimo=$(ls evidencias/achado_*.png 2>/dev/null | sed -E 's/.*achado_([0-9]+)\.png/\1/' | sort -n | tail -1)
+n=$(printf "%02d" $((10#${ultimo:-0} + 1)))
+if [ "$#" -eq 1 ]; then cmd="$1"; else cmd=$(printf '%q ' "$@"); cmd="${cmd% }"; fi
+raw=$(mktemp)
+inicio=$(date -Is)
+t0=$(date +%s.%N)
+script -qefc "$cmd" "$raw"
+rc=$?
+dur=$(awk -v a="$t0" -v b="$(date +%s.%N)" 'BEGIN{printf "%.1f", b-a}')
+python3 /opt/lab/render_png.py --raw "$raw" --out "evidencias/achado_${n}.png" --log "logs/cmd_${n}.txt" \
+  --cmd "$cmd" --exit "$rc" --dur "$dur" --start "$inicio" --caso "${CASO:-LAB}" --cwd "$(basename "$PWD")"
+rm -f "$raw"
+echo "salvo: evidencias/achado_${n}.png (log: logs/cmd_${n}.txt, exit=$rc)"
+exit "$rc"

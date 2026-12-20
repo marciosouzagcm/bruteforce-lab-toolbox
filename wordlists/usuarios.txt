@@ -1,0 +1,14 @@
+# Wordlist de USUÁRIOS para o laboratório — uso exclusivo contra VMs próprias e isoladas
+# (Metasploitable2 / DVWA). Inclui as contas que o próprio projeto Metasploitable2 documenta
+# publicamente como contas de teste (https://docs.rapid7.com/metasploit/metasploitable-2/),
+# mais algumas genéricas comuns em listas de auditoria.
+msfadmin
+admin
+root
+user
+service
+postgres
+mysql
+www-data
+guest
+test
